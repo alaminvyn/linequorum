@@ -1,52 +1,52 @@
-# Verification and readiness audit
+# LineQuorum verification
 
-**Verdict — HOLD for submission.** The local implementation, browser review and unsigned network preflight are complete. The public GitHub release and Vercel production demo are online. Signed LineQuorum execution and finalized public contract readback remain on hold pending transaction authorization and completion of any shared-wallet activity.
+Twelve Bradbury Intelligent Contract calls reached stored finality, including an expected replay rejection and a timed-out call. Two additional EVM settlements submitted leader appeals. The signed testnet workflow below is separate from the simulated production demo.
 
-## Network evidence
+## Deployment and receipts
 
-The exact source SHA-256 is `bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f`. [Unsigned RPC probe output](../artifacts/rpc-preflight.jsonl) records this digest, endpoints, chain IDs, public testnet genesis hash, consensus addresses, runner identity, CORS headers and current unsigned deposits.
+- Bradbury Phase 3, chain ID 4221, protocol `linequorum/1`, workspace `LQ-BRADBURY-01`.
+- Contract `0xcB2358a3D9d8c77DEB3367c3F9a0179E44186f50`. [Contract explorer](https://scan.testnet-chain.genlayer.com/address/0xcB2358a3D9d8c77DEB3367c3F9a0179E44186f50)
+- Deployed source SHA-256 `bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f`. The deployed bytes match the local and public source at `9174be3c9a91c0de2674f457902d173481626d2a`. [Audited source](https://github.com/alaminvyn/linequorum/blob/9174be3c9a91c0de2674f457902d173481626d2a/contracts/linequorum.py)
+- Finalized workspace version 9, SHA-256 `7336d94a6acbe96ab3174847ba5d4dd52c04de6bb3a76906cd65a839bc8ab1fd`. The readback was verified on December 27, 2026. [Sanitized evidence](../artifacts/bradbury-finalized.json)
 
-- Bradbury and Clarke authorized no transaction and simulated the same constructor successfully with the pinned GenVM v0.4 runner. Both returned 4221 and the documented shared genesis block. Their verified AddressManagers differed. [Networks](https://docs.genlayer.com/developers/networks)
-- Studionet returned chain ID 61999, loaded the contract schema, executed the unsigned constructor and provided a verified fee policy. A separate public GenForge probe reached the read-only method using `latest-final`, where an intentionally unknown case ID returned an application-level missing-record error. This shows the API accepted the finalized read variant. [Capability record](../artifacts/finalized-read-capability.json)
-- The GenLayerJS 2.2.1 presets reached the appropriate Intelligent Contract RPCs. Python 0.19.2 advertises the current public testnet consensus contracts but defaults to the shared L2 URL, so those Python clients need an explicit Intelligent Contract endpoint. The project uses GenLayer Test 0.30.2, GenVM Linter 0.11.1rc2, the installed developer skill 1.2.0 and GenVM manager v0.6.0-rc14 for direct mode. The CLI 0.40.x is a deployment option and was not used for a signed write. [GenLayer SDK documentation](https://docs.genlayer.com/api-references/genlayer-js)
-- Browser smoke testing found that Bradbury and Clarke reject cross-origin OPTIONS even though their POST response includes an allow-origin header. The fixed same-origin routes passed from the built local app. Both Vercel rewrites also passed anonymously from production in Chrome. [Production browser smoke](../artifacts/production-smoke.json), [Vercel external rewrites](https://vercel.com/docs/routing/rewrites)
-- The public explorer responded anonymously. Funded-wallet availability for the buyer, supplier and receiving party remains unverified until the owner designates those test addresses. [Public testnet explorer](https://scan.testnet-chain.genlayer.com/)
+The shared testnet explorer shows each EVM settlement. Use the GenLayer IDs with the Bradbury RPC to verify contract execution, consensus, and finality. All 12 GenLayer records below have stored `FINALIZED` status.
 
-## Originality screening
+| # | Operation | Final outcome | GenLayer ID | L2 explorer |
+| --- | --- | --- | --- | --- |
+| 1 | Deploy | Constructor succeeded | `0xaaa49f3784af88dea7bccb371460fd0b00d6344fa6244772cf4f0e5c99907c22` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x3dcd9e883bfc8b0894641e201d356a80776ad78cd9dd48f4b3db861ab6903592) |
+| 2 | Create workspace | Workspace v1 | `0xd659412007b5482e5ab78269a969f1d772b7da9e08b38a45dd1193471bfc717e` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x81cd2f6da434d4e2c8e25accc9e89e24beb89a62e5f1fc04b761ee3d6389dbfe) |
+| 3 | Supplier policy approval | Workspace v2 | `0x8b44e1e4c2c6cbf098428d834f492bf76c2a7d6c5e7d3ea8a48b51136d71f4be` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xfb8b7bf78befc6880f595cd9edf678b60ca070d0e6bfb749d8baf891658aad4f) |
+| 4 | Receiving-party policy approval | Policy active, v3 | `0x115fd7b6a926e2b6554bb5d9c9cca4166f883c2ae3a4a955f9609f89816f3de0` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xd3906f5b0d99ae07a1d7d488a994adc9aa7ec14231c4a0aa3350713bea8007a4) |
+| 5 | Register PO-1042 | Order recorded, v4 | `0x6f03d48dba5d0e4872772ee87e3c949a981ddbb07c80e968a2bd1f18f5d531a6` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xe3fafbee4e450054a6da47b5289a842624b7bca1f65c6be472d5891358216b13) |
+| 6 | Register GRN-204 | Six-hour receipt recorded, v5 | `0x1b2bddd9f92311d8e14185ee2b8d474f16ea80e240b47f0680dd3900c31f8c9c` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x65c79e48fc711ae60332c910525702c92b009c9fa7e09555f9f22caaf3075da8) |
+| 7 | Register INV-803 | Invoice recorded, v6 | `0x1f5b498379a8dd9c96bf33c179b63d276483111c926ea1b7f9aa8bf1d7dd9f7b` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xd7ca691288a0c78befda13841b3e821b363b3fde98dcde394576be710b326504) |
+| 8 | Reconcile RUN-001 | Appeal recovered semantic decision, v7 | `0xe08a5f8c4536e31c01aba9a7b195763549e617d96e83d61b111ef01bf2967b8c` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xf7ebd248474c41b39ca0740a665f48982c959e2e81e39706830722ea0356f6fe) |
+| 9 | Replay RUN-001 | Agreed execution error, v7 unchanged | `0xca4035c86cec33f53da5663cd6564d65fdfd26124179697d70f5950f12924ee4` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x34d7539c7ef296726d7e42d126a65a6d6ebf7399698086ee01ee7ce825982b5c) |
+| 10 | Register GRN-205 | Two-hour receipt recorded, v8 | `0x0eb8af765ff7dbe54cbb820a8b688fa0f1618e4911b4077d49a7a0af63afcf8a` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x7f4bb5950357d21fbcce80d8358debf81b660e2da59ea30e1893fcac0acf80c4) |
+| 11 | Original RUN-002 | Leader timed out twice, v8 unchanged | `0x7a58bcc7ed343915837b3cff6e9b7411b4e9d168fe93d6259f4c96d3924dadff` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0x1d380704a1af590aae2bcfd078fd4607c555d4b771464ee1f6217f479b68dc76) |
+| 12 | Fresh RUN-002 | Semantic decision succeeded, v9 | `0x1231c0591985c90a74465c06ce33c807a06c686cb6834d23ddfd0bae01769a4b` | [Settlement](https://scan.testnet-chain.genlayer.com/tx/0xfcb716c1bc56aa27eef742973281e6cbcfa07521630deb5cd83b57d41f7647a8) |
 
-The closest public overlap found was GenForge, a trade document console for buyer/seller dispute adjudication with a separate settlement flow. Its publicly exposed view and write schema concern dispute resolutions. LineQuorum separately maintains PO, independent receipt and invoice revisions and consumes shared capacity per line across invoices, without a settlement transfer. The screened milestone escrow and evidence verification projects likewise adjudicate evidence or release a payout. [GenForge](https://genforge-seven.vercel.app/), [Milestone Judge](https://github.com/TS-mfon/Milestone-Judge)
+## Finalized reconciliation
 
-The owner's public EvidenceTrust repository describes source-grounded claim verification with publisher and policy checks. LineQuorum instead links commercial records with no web retrieval and applies the result to a conserved commercial subledger. Public sources uniquely attributable to the owner's MilestoneGuard and PremiseWeave were not found in the bounded exact-name search. No existing project workspace or asset was used. The search establishes a scoped distinction, not a uniqueness guarantee. [EvidenceTrust](https://github.com/alaminvyn/EvidenceTrust-GenLayer), [Official developer skills](https://github.com/genlayerlabs/skills)
+| Check | Result |
+| --- | --- |
+| Semantic matching | Line 01 of `INV-803` matched 360 minutes from `GRN-204` in `RUN-001`. The fresh `RUN-002` matched another 120 minutes from `GRN-205`. |
+| Incompatible line | Line 02 was incompatible in both decisions and received zero allocation. Its 60 minutes remain held in version 9. |
+| Replay protection | All five validators agreed on the duplicate `RUN-001` execution error. Workspace v7 was unchanged. The exact arguments and verified source identify the duplicate-request guard. The receipt exposes the agreed error category. |
+| Quantity conservation | The receipts contributed 360 and 120 minutes, leaving zero receipt residual. Invoice line 01 reconciled 480 of 480 minutes. The order consumed 480 of 600 minutes and retained 120. |
+| Authorizations | The two issued test-ledger authorizations total USD 1,000.00, consisting of USD 750.00 and USD 250.00. |
 
-## Public release
+## Failures, appeals, and recovery
 
-- [Public GitHub repository](https://github.com/alaminvyn/linequorum) under authenticated owner `alaminvyn`, GitHub account ID `57105473`. An anonymous request to the published plan returned HTTP 200.
-- [Vercel production](https://linequorum.vercel.app/) in the authenticated `alaminvyn` Hobby scope, project `linequorum`. Deployment `dpl_4o4ECvX655UeUPhCU2NVDNNb2kuB` uploaded the existing verified Vite output. The production HTML matched the local build’s SHA-256 `7a9848c53e7ec8de01c1c2022fcda5fe77edd06cfe9bb5c54c20f75ddf581bf9`. [Anonymous production smoke](../artifacts/production-public-smoke.json), [Deployment record](https://vercel.com/alaminvyn/linequorum/4o4ECvX655UeUPhCU2NVDNNb2kuB)
-- The application build was made at local revision `154ae51`. The repository was first published at `e17d4a76e96bf861e5356a7b488dfe2e3da7f8d9`, which added the Bradbury plan. Production serves the demo workspace pending a signed deployment and finalized contract address.
+1. Transaction 8 initially reached `UNDETERMINED` after the leader’s `Malformed semantic result` error and five nondeterministic disagreements. The retained result identifies the parser error. The original model text is unavailable. A [leader appeal](https://scan.testnet-chain.genlayer.com/tx/0x87d9c7dfef57590fb196f94c8bd8cc1fabfb0bcc536760d345c0b5b153e486e5) started a new round on the same GenLayer ID. The new decision succeeded and finalized.
+2. Transaction 11 timed out before voting. Its [leader appeal](https://scan.testnet-chain.genlayer.com/tx/0x6c560afc2d94ae37a88de037b62567794c7d88465adcae567ba039c08f4ddcb9) activated a new leader, and the appealed round also timed out before voting. The original call finalized without a result and workspace v8 remained intact.
+3. The owner separately approved transaction 12 on the same deployed contract. The request ID `RUN-002` was still available. The fresh call succeeded, reached majority agreement, and finalized version 9.
+4. The unsigned semantic attempts for `RUN-001` and the fresh `RUN-002` returned RPC error `-32603` without a semantic result and left the workspace unchanged.
 
-## Local verification
+## Demo and local test evidence
 
-- GenVM lint and load validation passed for 13 public methods. [Linter result](../artifacts/genvm-lint.json)
-- 16 direct tests passed, including 24 generated conservation cases. Coverage includes role isolation, policy activation and versioning, duplicate identifiers, canonicalization, exact and semantic mapping, independent validator callback disagreement, malformed model output, guarded instruction-shaped inputs, unit/currency/price conflicts, split allocation, stale revisions, replay, credits across corrections, and state preservation after simulated nondeterministic failure.
-- The single signed integration case was skipped by the owner-approval guard. No LineQuorum transaction, public consensus committee vote, or deployed code readback exists for this checkout.
-- Seven Playwright tests exercised the demo scenarios, source inspection, malformed and oversized inputs, wallet cancellation and insufficient-funds handling, execution versus lifecycle status, mobile navigation and rendering. The production TypeScript and Vite build passed. [Desktop overview](https://github.com/alaminvyn/linequorum/blob/1b0069b4e6ccc8d431cff41f5c4a018f7118cd44/artifacts/qa/desktop-overview.png), [Desktop mapping](https://github.com/alaminvyn/linequorum/blob/1b0069b4e6ccc8d431cff41f5c4a018f7118cd44/artifacts/qa/desktop-mapping.png), [Mobile overview](https://github.com/alaminvyn/linequorum/blob/1b0069b4e6ccc8d431cff41f5c4a018f7118cd44/artifacts/qa/mobile-overview.png)
-- The current website and submission logo assets contain the same 1024 × 1024 PNG, 15,964 bytes with alpha transparency. The original three-document mark was rendered from SVG in Chrome. [Submission logo](../submission-assets/project-logo.png)
-- npm audit and pip-audit reported zero known findings for the pinned dependencies. A project-file secret-pattern scan returned no matches. The initial audit finding in pytest was resolved by pinning 9.0.3. [npm audit](../artifacts/npm-audit.json), [Python audit](../artifacts/python-audit.json)
+The production site uses synthetic inputs and simulated AI results from GenLayer direct-mode tests. The goods workflow, credit reversal, and authorization redemption are local verification. The signed Bradbury workflow covers the caption scenario, three wallet roles, positive and negative semantic decisions, replay rejection, the later receipt, and authorization issuance.
 
-## Final criteria
-
-| Criterion | Result | Evidence or gate |
-| --- | --- | --- |
-| Originality | PARTIAL | Closest public projects differ. Two owner project comparisons lack attributable public sources. |
-| Practical usefulness | PASS | Three independent commercial roles, revision correction, partial invoice and referenced credit workflows. |
-| GenLayer necessity | PASS | Independent evidence classification controls eligible accounting edges. |
-| Semantic mapping | PARTIAL | Structured labels and validator replay passed locally. Actual committee outcomes require signed QA. |
-| Deterministic accounting | PASS | Verified per-line bounds, exact conversions, stale writes, disputed balances and credit replay invariants. |
-| Multi-party operation | PARTIAL | Separate senders are verified in direct mode. Three signed test wallets remain approval-gated. |
-| Security | PARTIAL | Input guards, local adversarial tests and dependency checks passed. Consensus and wallet flows require public verification. |
-| Transaction Kit and fees | PARTIAL | Unsigned fee checks and approval UI work locally. Method profiles and signed browser write proof are pending. |
-| Product UI and accessibility | PASS | Responsive local workflow, keyboard-accessible dialogs and navigation, scoped quantitative views and saved screenshots. |
-| Public deployment and evidence | PARTIAL | Public source and production reviewer app are verified. The finalized contract transaction references remain pending. |
-| Reproducibility | PASS | Pinned dependencies, test suites, synthetic inputs, replay generation and readback tools. |
-| Honest evidence | PASS | Direct tests, unsigned RPC checks, and future signed evidence are separately labeled. |
-| Builder Portal submission | NOT APPLICABLE | Owner-controlled step. Draft character counts are verified against the provided caps. |
+- Earlier targeted verification recorded 16 direct tests, including 24 generated conservation cases, and seven Playwright checks for the responsive demo and wallet safeguards. The GenVM linter validated 13 public methods. [Linter result](../artifacts/genvm-lint.json)
+- The recorded dependency and project scans cover the pinned release. [npm audit](../artifacts/npm-audit.json) · [Python audit](../artifacts/python-audit.json) · [Secret scan](../artifacts/secret-scan.txt)
+- [Public demo](https://linequorum.vercel.app/) · [Reviewer guide](reviewer.md) · [Public source](https://github.com/alaminvyn/linequorum) · [Submission copy](../submission-assets/submission.md)

@@ -1,0 +1,509 @@
+{
+  "auditedAt": "2026-12-27T13:58:05.925Z",
+  "network": "Bradbury Phase 3",
+  "chainId": 4221,
+  "contract": "0xcB2358a3D9d8c77DEB3367c3F9a0179E44186f50",
+  "protocol": "linequorum/1",
+  "sourceSha256": "bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f",
+  "transactions": [
+    {
+      "step": 1,
+      "method": "deploy",
+      "signerRole": "buyer",
+      "genlayerId": "0xaaa49f3784af88dea7bccb371460fd0b00d6344fa6244772cf4f0e5c99907c22",
+      "settlementHash": "0x3dcd9e883bfc8b0894641e201d356a80776ad78cd9dd48f4b3db861ab6903592",
+      "settlementBlock": "1258883",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 2,
+      "method": "create_workspace",
+      "signerRole": "buyer",
+      "genlayerId": "0xd659412007b5482e5ab78269a969f1d772b7da9e08b38a45dd1193471bfc717e",
+      "settlementHash": "0x81cd2f6da434d4e2c8e25accc9e89e24beb89a62e5f1fc04b761ee3d6389dbfe",
+      "settlementBlock": "1258992",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 3,
+      "method": "approve_policy",
+      "signerRole": "supplier",
+      "genlayerId": "0x8b44e1e4c2c6cbf098428d834f492bf76c2a7d6c5e7d3ea8a48b51136d71f4be",
+      "settlementHash": "0xfb8b7bf78befc6880f595cd9edf678b60ca070d0e6bfb749d8baf891658aad4f",
+      "settlementBlock": "1259022",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 4,
+      "method": "approve_policy",
+      "signerRole": "receivingParty",
+      "genlayerId": "0x115fd7b6a926e2b6554bb5d9c9cca4166f883c2ae3a4a955f9609f89816f3de0",
+      "settlementHash": "0xd3906f5b0d99ae07a1d7d488a994adc9aa7ec14231c4a0aa3350713bea8007a4",
+      "settlementBlock": "1259065",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 5,
+      "method": "register_document",
+      "signerRole": "buyer",
+      "genlayerId": "0x6f03d48dba5d0e4872772ee87e3c949a981ddbb07c80e968a2bd1f18f5d531a6",
+      "settlementHash": "0xe3fafbee4e450054a6da47b5289a842624b7bca1f65c6be472d5891358216b13",
+      "settlementBlock": "1259139",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 6,
+      "method": "register_document",
+      "signerRole": "receivingParty",
+      "genlayerId": "0x1b2bddd9f92311d8e14185ee2b8d474f16ea80e240b47f0680dd3900c31f8c9c",
+      "settlementHash": "0x65c79e48fc711ae60332c910525702c92b009c9fa7e09555f9f22caaf3075da8",
+      "settlementBlock": "1259155",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 7,
+      "method": "register_document",
+      "signerRole": "supplier",
+      "genlayerId": "0x1f5b498379a8dd9c96bf33c179b63d276483111c926ea1b7f9aa8bf1d7dd9f7b",
+      "settlementHash": "0xd7ca691288a0c78befda13841b3e821b363b3fde98dcde394576be710b326504",
+      "settlementBlock": "1259185",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 8,
+      "method": "reconcile",
+      "signerRole": "buyer",
+      "genlayerId": "0xe08a5f8c4536e31c01aba9a7b195763549e617d96e83d61b111ef01bf2967b8c",
+      "settlementHash": "0xf7ebd248474c41b39ca0740a665f48982c959e2e81e39706830722ea0356f6fe",
+      "settlementBlock": "1259203",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "2",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "TIMEOUT",
+        "FINISHED_WITH_RETURN",
+        "NONDET_DISAGREE",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "NONDET_DISAGREE",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 9,
+      "method": "reconcile",
+      "signerRole": "buyer",
+      "genlayerId": "0xca4035c86cec33f53da5663cd6564d65fdfd26124179697d70f5950f12924ee4",
+      "settlementHash": "0x34d7539c7ef296726d7e42d126a65a6d6ebf7399698086ee01ee7ce825982b5c",
+      "settlementBlock": "1259515",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_ERROR",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_ERROR",
+        "FINISHED_WITH_ERROR",
+        "FINISHED_WITH_ERROR",
+        "FINISHED_WITH_ERROR",
+        "FINISHED_WITH_ERROR"
+      ]
+    },
+    {
+      "step": 10,
+      "method": "register_document",
+      "signerRole": "receivingParty",
+      "genlayerId": "0x0eb8af765ff7dbe54cbb820a8b688fa0f1618e4911b4077d49a7a0af63afcf8a",
+      "settlementHash": "0x7f4bb5950357d21fbcce80d8358debf81b660e2da59ea30e1893fcac0acf80c4",
+      "settlementBlock": "1259540",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    },
+    {
+      "step": 11,
+      "method": "reconcile",
+      "signerRole": "buyer",
+      "genlayerId": "0x7a58bcc7ed343915837b3cff6e9b7411b4e9d168fe93d6259f4c96d3924dadff",
+      "settlementHash": "0x1d380704a1af590aae2bcfd078fd4607c555d4b771464ee1f6217f479b68dc76",
+      "settlementBlock": "1259573",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "NOT_VOTED",
+      "consensus": "IDLE",
+      "finalRound": "2",
+      "votes": [
+        "NOT_VOTED",
+        "NOT_VOTED",
+        "NOT_VOTED",
+        "NOT_VOTED"
+      ]
+    },
+    {
+      "step": 12,
+      "method": "reconcile",
+      "signerRole": "buyer",
+      "genlayerId": "0x1231c0591985c90a74465c06ce33c807a06c686cb6834d23ddfd0bae01769a4b",
+      "settlementHash": "0xfcb716c1bc56aa27eef742973281e6cbcfa07521630deb5cd83b57d41f7647a8",
+      "settlementBlock": "1260223",
+      "settlementStatus": "success",
+      "lifecycle": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE",
+      "finalRound": "0",
+      "votes": [
+        "FINISHED_WITH_RETURN",
+        "NONDET_DISAGREE",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN",
+        "FINISHED_WITH_RETURN"
+      ]
+    }
+  ],
+  "appeals": [
+    {
+      "step": 8,
+      "genlayerId": "0xe08a5f8c4536e31c01aba9a7b195763549e617d96e83d61b111ef01bf2967b8c",
+      "settlementHash": "0x87d9c7dfef57590fb196f94c8bd8cc1fabfb0bcc536760d345c0b5b153e486e5",
+      "settlementBlock": "1259358",
+      "settlementStatus": "success",
+      "challengedDecisionId": "1",
+      "outcome": "New round recovered semantic matching and finalized"
+    },
+    {
+      "step": 11,
+      "genlayerId": "0x7a58bcc7ed343915837b3cff6e9b7411b4e9d168fe93d6259f4c96d3924dadff",
+      "settlementHash": "0x6c560afc2d94ae37a88de037b62567794c7d88465adcae567ba039c08f4ddcb9",
+      "settlementBlock": "1259624",
+      "settlementStatus": "success",
+      "challengedDecisionId": "1",
+      "outcome": "New round timed out before votes; original call finalized without a decision"
+    }
+  ],
+  "recovery": {
+    "initialRun001": {
+      "step": 8,
+      "round": 0,
+      "status": "Undetermined",
+      "execution": "FinishedWithError",
+      "consensus": "MajorityDisagree",
+      "votes": [
+        "NONDET_DISAGREE",
+        "NONDET_DISAGREE",
+        "NONDET_DISAGREE",
+        "NONDET_DISAGREE",
+        "NONDET_DISAGREE"
+      ],
+      "leaderError": "Malformed semantic result"
+    },
+    "originalRun002": {
+      "step": 11,
+      "lifecycle": "LEADER_TIMEOUT",
+      "execution": "NOT_VOTED",
+      "appealedLifecycle": "LEADER_TIMEOUT",
+      "appealedExecution": "NOT_VOTED",
+      "workspaceUnchanged": true
+    },
+    "freshRun002": {
+      "step": 12,
+      "verifiedFinalizedAt": "2026-12-27T13:38:02.071Z"
+    },
+    "unsignedSemanticAttempts": [
+      {
+        "request": "RUN-001",
+        "rpcErrorCode": -32603,
+        "workspaceUnchanged": true
+      },
+      {
+        "request": "RUN-002",
+        "rpcErrorCode": -32603,
+        "workspaceUnchanged": true
+      }
+    ]
+  },
+  "replay": {
+    "step": 9,
+    "expectedGuard": "Reconciliation request already used",
+    "errorTextExposedByReceipt": false,
+    "unchanged": true,
+    "workspaceVersion": 7,
+    "stateBeforeSha256": "7b21a11a7db6928f4e5f15225955339184575c69603f90cba9e20ff8c5b668c8",
+    "stateAfterSha256": "7b21a11a7db6928f4e5f15225955339184575c69603f90cba9e20ff8c5b668c8"
+  },
+  "finalizedWorkspace": {
+    "id": "LQ-BRADBURY-01",
+    "version": 9,
+    "sha256": "7336d94a6acbe96ab3174847ba5d4dd52c04de6bb3a76906cd65a839bc8ab1fd",
+    "purchaseOrder": "PO-1042",
+    "invoice": "INV-803",
+    "receiptIds": [
+      "GRN-204",
+      "GRN-205"
+    ],
+    "quantity": {
+      "invoice1": {
+        "credited": 0,
+        "disputed": 0,
+        "held": 0,
+        "reconciled": 480,
+        "recorded": 480,
+        "residual": 0,
+        "unit": "MIN"
+      },
+      "invoice2": {
+        "credited": 0,
+        "disputed": 0,
+        "held": 60,
+        "reconciled": 0,
+        "recorded": 60,
+        "residual": 60,
+        "unit": "MIN"
+      },
+      "order": {
+        "credited": 0,
+        "disputed": 0,
+        "held": 0,
+        "reconciled": 480,
+        "recorded": 600,
+        "residual": 120,
+        "unit": "MIN"
+      },
+      "receipt1": {
+        "credited": 0,
+        "disputed": 0,
+        "held": 0,
+        "reconciled": 360,
+        "recorded": 360,
+        "residual": 0,
+        "unit": "MIN"
+      },
+      "receipt2": {
+        "credited": 0,
+        "disputed": 0,
+        "held": 0,
+        "reconciled": 120,
+        "recorded": 120,
+        "residual": 0,
+        "unit": "MIN"
+      }
+    },
+    "decisions": [
+      {
+        "request": "RUN-001",
+        "digest": "ca2b5082744ea62e1cab9f9afa3148c99e214914a6aa456888bb571cd2ab6b15",
+        "version": 7,
+        "method": "semantic",
+        "edges": [
+          {
+            "edge": "E01",
+            "invoiceLine": "01",
+            "method": "semantic",
+            "orderLine": "10",
+            "receiptDigest": "ca4e55344914c52086b307d0fde7edd20a9184d6cdbb3e229e936218c8c9ee6f",
+            "receiptId": "GRN-204",
+            "receiptLine": "01",
+            "receiptRevision": 1,
+            "verdict": "match"
+          },
+          {
+            "edge": "E02",
+            "invoiceLine": "02",
+            "method": "semantic",
+            "orderLine": "10",
+            "receiptDigest": "ca4e55344914c52086b307d0fde7edd20a9184d6cdbb3e229e936218c8c9ee6f",
+            "receiptId": "GRN-204",
+            "receiptLine": "01",
+            "receiptRevision": 1,
+            "verdict": "incompatible"
+          }
+        ],
+        "outcomes": [
+          {
+            "allocated": 360,
+            "heldAtDecision": 120,
+            "line": "01",
+            "reason": "capacity_remaining"
+          },
+          {
+            "allocated": 0,
+            "heldAtDecision": 60,
+            "line": "02",
+            "reason": "incompatible"
+          }
+        ],
+        "authorization": "ab7c45c41debe440ac0840bd7218262a95e5af7a797ed2adc50f6b38774ae043"
+      },
+      {
+        "request": "RUN-002",
+        "digest": "bc3e4a19bd48576b737a606e3e86a43805cd3cfc24ae0ee7b61bb672d339ef12",
+        "version": 9,
+        "method": "semantic",
+        "edges": [
+          {
+            "edge": "E01",
+            "invoiceLine": "01",
+            "method": "semantic",
+            "orderLine": "10",
+            "receiptDigest": "4e0fde97d7a98ff48d895612c5dd365e21ddd7861d227416bdfcbf26b57ac113",
+            "receiptId": "GRN-205",
+            "receiptLine": "01",
+            "receiptRevision": 1,
+            "verdict": "match"
+          },
+          {
+            "edge": "E02",
+            "invoiceLine": "02",
+            "method": "semantic",
+            "orderLine": "10",
+            "receiptDigest": "4e0fde97d7a98ff48d895612c5dd365e21ddd7861d227416bdfcbf26b57ac113",
+            "receiptId": "GRN-205",
+            "receiptLine": "01",
+            "receiptRevision": 1,
+            "verdict": "incompatible"
+          }
+        ],
+        "outcomes": [
+          {
+            "allocated": 120,
+            "heldAtDecision": 0,
+            "line": "01",
+            "reason": "reconciled"
+          },
+          {
+            "allocated": 0,
+            "heldAtDecision": 60,
+            "line": "02",
+            "reason": "incompatible"
+          }
+        ],
+        "authorization": "80b783720dfa7a2e62f9ad2e27d0adbdc931c7e8cdd2187ec4e45e3fc2da32ad"
+      }
+    ],
+    "authorizations": [
+      {
+        "id": "80b783720dfa7a2e62f9ad2e27d0adbdc931c7e8cdd2187ec4e45e3fc2da32ad",
+        "decision": "bc3e4a19bd48576b737a606e3e86a43805cd3cfc24ae0ee7b61bb672d339ef12",
+        "status": "issued",
+        "allocations": [
+          {
+            "invoiceLine": "01",
+            "receiptId": "GRN-205",
+            "quantity": 120,
+            "unit": "MIN",
+            "currency": "USD",
+            "valueMinorUnits": 25000
+          }
+        ]
+      },
+      {
+        "id": "ab7c45c41debe440ac0840bd7218262a95e5af7a797ed2adc50f6b38774ae043",
+        "decision": "ca2b5082744ea62e1cab9f9afa3148c99e214914a6aa456888bb571cd2ab6b15",
+        "status": "issued",
+        "allocations": [
+          {
+            "invoiceLine": "01",
+            "receiptId": "GRN-204",
+            "quantity": 360,
+            "unit": "MIN",
+            "currency": "USD",
+            "valueMinorUnits": 75000
+          }
+        ]
+      }
+    ],
+    "authorizationCurrency": "USD",
+    "authorizationTotalMinorUnits": 100000
+  }
+}

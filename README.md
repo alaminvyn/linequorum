@@ -13,7 +13,15 @@ npm run dev
 
 Open [LineQuorum](https://linequorum.vercel.app/) or [the local app](http://127.0.0.1:5173). The default scenario shows 10 hours ordered, 6 acknowledged and 8 invoiced. Six hours reconcile and two remain held. Open **Inspect line mapping** to inspect each source line and use **Scenario explorer** to follow the duplicate, mismatch, excess, late receipt and credit cases. Switch to **Packaging components** for the goods example.
 
-Demo scenarios use synthetic records and saved results from GenLayer direct-mode contract tests with mocked model responses. The semantic test cases also replay the validator callback. Live mode requires a deployed LineQuorum address and displays finalized contract state. See the [reviewer guide](docs/reviewer.md) for expected transitions and [verification](docs/verification.md) for the current evidence.
+Demo scenarios use synthetic records and saved results from GenLayer direct-mode contract tests with mocked model responses. The semantic test cases also replay the validator callback. Live mode requires a deployed LineQuorum address and displays finalized contract state. Use the [Reviewer Guide](docs/reviewer.md) to inspect the demo and reproduce the live readback.
+
+## Finalized Bradbury verification
+
+The deployed contract finalized workspace `LQ-BRADBURY-01` at version 9. Validators matched 480 eligible minutes across two receipts, rejected the incompatible invoice line, and agreed on the duplicate-request error. Two issued authorizations total USD 1,000.00 in the test ledger.
+
+The signed record includes 12 finalized contract calls and two leader appeals. An appeal recovered the first reconciliation. The original later reconciliation and its appeal timed out, and a separately approved fresh `RUN-002` succeeded on the same contract.
+
+[Contract explorer](https://scan.testnet-chain.genlayer.com/address/0xcB2358a3D9d8c77DEB3367c3F9a0179E44186f50) · [Finalized receipts and recovery history](docs/verification.md) · [Sanitized evidence](artifacts/bradbury-finalized.json)
 
 ## Verify locally
 
@@ -41,7 +49,7 @@ Use `LINEQUORUM_CHROME` to point Playwright at a local Chrome executable. Use th
 | [Security](docs/security.md) | Evidence handling, replay, wallet checks and trust assumptions |
 | [Deployment plan](docs/deployment.md) | Bradbury configuration, signed QA and fee profiling |
 | [Reviewer guide](docs/reviewer.md) | Wallet-free scenarios and independent live verification |
-| [Submission draft](submission-assets/submission.md) | Copy and fields pending public verification |
+| [Submission draft](submission-assets/submission.md) | Project copy, verified references, and logo |
 
 An authorization represents application-level commercial reconciliation. Live input is public, including descriptions, quantities and prices. Use synthetic or intentionally sanitized data.
 

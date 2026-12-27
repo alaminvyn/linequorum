@@ -1,5 +1,7 @@
 # Bradbury verification plan
 
+The original plan is retained for reproduction. The completed run used 12 contract calls and two leader appeals. See the [finalized verification record](verification.md) for the exact outcomes and links.
+
 Execute only after the owner releases the blockchain hold and other verification using the same wallets has finished. Use separate dedicated test wallets or wait until every shared wallet has cleared its pending transactions. Keep LineQuorum writes serial even when different wallets sign them.
 
 ## Network and roles
@@ -55,6 +57,6 @@ The unsigned Bradbury low-preset quote reverified on 2026-12-27 at 09:35:43 UTC 
 | Full caption trace | 18 | 0.054 GEN |
 | Caption and goods traces | 25 | 0.075 GEN |
 
-For the minimum sequence, the illustrative gross deposit allocation is 0.018 GEN buyer, 0.009 GEN receiving party, and 0.006 GEN supplier, plus wallet-estimated gas. These are planning figures, not funding targets or spend caps. No method-specific receipt measurements are available until authorized execution. [Unsigned fee evidence](../artifacts/rpc-preflight.jsonl), [GenLayer fee profiling](https://docs.genlayer.com/developers/decentralized-applications/fee-profiling-and-estimation)
+For the minimum sequence, the illustrative gross deposit allocation is 0.018 GEN buyer, 0.009 GEN receiving party, and 0.006 GEN supplier, plus wallet-estimated gas. These are planning figures, not funding targets or spend caps. The finalized sequence is documented separately from these baseline fee estimates. [Unsigned fee evidence](../artifacts/rpc-preflight.jsonl), [GenLayer fee profiling](https://docs.genlayer.com/developers/decentralized-applications/fee-profiling-and-estimation)
 
 Use `node scripts/readback.mjs bradbury CONTRACT WORKSPACE TX_ID...` to preserve finalized evidence. Publish the exact deployment and transaction references only after checking the outcomes and source bytes.
