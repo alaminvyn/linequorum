@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.hypothesis/
+playwright-report/
+test-results/
+.DS_Store
+
+.gltest-artifacts/

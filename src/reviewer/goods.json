@@ -1,0 +1,622 @@
+{
+  "provenance": "GenLayer direct mode with replayed validator callbacks and mocked model responses",
+  "sourceSha256": "bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f",
+  "initial": 1,
+  "stages": [
+    {
+      "label": "Evidence registered",
+      "explanation": "Two goods lines and an invoice line with a conflicting SKU.",
+      "invoice": "INV-910",
+      "request": null,
+      "state": {
+        "authorizations": {},
+        "credits": {},
+        "decisions": {},
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-910": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6",
+                "id": "INV-910",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "40 cm red dispatch boxes",
+                    "id": "01",
+                    "orderLine": "10",
+                    "quantity": 70,
+                    "sku": "BX-40",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "30 cm cardboard edge guards",
+                    "id": "02",
+                    "orderLine": "20",
+                    "quantity": 40,
+                    "sku": "",
+                    "unit": "C62",
+                    "unitPrice": 75
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "Red dispatch boxes",
+                    "id": "03",
+                    "orderLine": "10",
+                    "quantity": 10,
+                    "sku": "BX-41",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Vermilion shipping cartons, 40 cm",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 100,
+                    "sku": "BX-40",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "Kraft edge protectors, 30 cm",
+                    "id": "20",
+                    "orderLine": "",
+                    "quantity": 40,
+                    "sku": "GUARD-30",
+                    "unit": "C62",
+                    "unitPrice": 75
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "RC-18": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353",
+                "id": "RC-18",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Red outbound boxes 40 cm",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 60,
+                    "sku": "BX-40",
+                    "unit": "C62"
+                  },
+                  {
+                    "description": "Brown paper corner guards, 30 cm",
+                    "id": "02",
+                    "orderLine": "",
+                    "quantity": 40,
+                    "sku": "",
+                    "unit": "C62"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "RC-18/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-910/1",
+            "version": 6
+          }
+        ],
+        "evidenceEpoch": 4,
+        "id": "CAPTION",
+        "ledger": {
+          "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 100,
+            "residual": 100,
+            "unit": "C62"
+          },
+          "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/20": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 40,
+            "residual": 40,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 70,
+            "residual": 70,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/02": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 40,
+            "residual": 40,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/03": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 10,
+            "residual": 10,
+            "unit": "C62"
+          },
+          "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 60,
+            "residual": 60,
+            "unit": "C62"
+          },
+          "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/02": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 40,
+            "residual": 40,
+            "unit": "C62"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Packaging components",
+        "version": 6
+      }
+    },
+    {
+      "label": "Mixed reconciliation",
+      "explanation": "60 cartons clear by identifier and 40 edge guards clear by semantic comparison. The conflicting SKU consumes nothing.",
+      "invoice": "INV-910",
+      "request": "RUN-001",
+      "state": {
+        "authorizations": {
+          "9720596b705e7d2c039d7732b5895b652c4a47719aabbf07294984d5b494c732": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-910/01",
+                "invoiceKey": "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/01",
+                "invoiceLine": "01",
+                "orderKey": "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/10",
+                "orderLine": "10",
+                "quantity": 60,
+                "receiptId": "RC-18",
+                "receiptKey": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/01",
+                "receiptLine": "01",
+                "unit": "C62",
+                "value": 13500
+              },
+              {
+                "currency": "USD",
+                "edge": "E03",
+                "invoiceCreditKey": "INV-910/02",
+                "invoiceKey": "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/02",
+                "invoiceLine": "02",
+                "orderKey": "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/20",
+                "orderLine": "20",
+                "quantity": 40,
+                "receiptId": "RC-18",
+                "receiptKey": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/02",
+                "receiptLine": "02",
+                "unit": "C62",
+                "value": 3000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "518184d1e2810b35aa1f1070cc2ca2eec38eacaea4504c784b8130e4834fbfff",
+            "id": "9720596b705e7d2c039d7732b5895b652c4a47719aabbf07294984d5b494c732",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "9720596b705e7d2c039d7732b5895b652c4a47719aabbf07294984d5b494c732",
+            "basedOnVersion": 6,
+            "digest": "518184d1e2810b35aa1f1070cc2ca2eec38eacaea4504c784b8130e4834fbfff",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "exact",
+                "orderLine": "10",
+                "receiptDigest": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353",
+                "receiptId": "RC-18",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              },
+              {
+                "edge": "E02",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353",
+                "receiptId": "RC-18",
+                "receiptLine": "02",
+                "receiptRevision": 1,
+                "verdict": "incompatible"
+              },
+              {
+                "edge": "E03",
+                "invoiceLine": "02",
+                "method": "semantic",
+                "orderLine": "20",
+                "receiptDigest": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353",
+                "receiptId": "RC-18",
+                "receiptLine": "02",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6",
+            "invoiceId": "INV-910",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 60,
+                "heldAtDecision": 10,
+                "line": "01",
+                "reason": "capacity_remaining"
+              },
+              {
+                "allocated": 40,
+                "heldAtDecision": 0,
+                "line": "02",
+                "reason": "reconciled"
+              },
+              {
+                "allocated": 0,
+                "heldAtDecision": 10,
+                "line": "03",
+                "reason": "identifier_conflict"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-910": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6",
+                "id": "INV-910",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "40 cm red dispatch boxes",
+                    "id": "01",
+                    "orderLine": "10",
+                    "quantity": 70,
+                    "sku": "BX-40",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "30 cm cardboard edge guards",
+                    "id": "02",
+                    "orderLine": "20",
+                    "quantity": 40,
+                    "sku": "",
+                    "unit": "C62",
+                    "unitPrice": 75
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "Red dispatch boxes",
+                    "id": "03",
+                    "orderLine": "10",
+                    "quantity": 10,
+                    "sku": "BX-41",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Vermilion shipping cartons, 40 cm",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 100,
+                    "sku": "BX-40",
+                    "unit": "C62",
+                    "unitPrice": 225
+                  },
+                  {
+                    "currency": "USD",
+                    "description": "Kraft edge protectors, 30 cm",
+                    "id": "20",
+                    "orderLine": "",
+                    "quantity": 40,
+                    "sku": "GUARD-30",
+                    "unit": "C62",
+                    "unitPrice": 75
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "RC-18": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353",
+                "id": "RC-18",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Red outbound boxes 40 cm",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 60,
+                    "sku": "BX-40",
+                    "unit": "C62"
+                  },
+                  {
+                    "description": "Brown paper corner guards, 30 cm",
+                    "id": "02",
+                    "orderLine": "",
+                    "quantity": 40,
+                    "sku": "",
+                    "unit": "C62"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "RC-18/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-910/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          }
+        ],
+        "evidenceEpoch": 4,
+        "id": "CAPTION",
+        "ledger": {
+          "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 60,
+            "recorded": 100,
+            "residual": 40,
+            "unit": "C62"
+          },
+          "46cf0c703c5d6a0ce2c92d743cce9e3d3df3a30705f7c1a1516fcf05ccec748b/20": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 40,
+            "recorded": 40,
+            "residual": 0,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 10,
+            "reconciled": 60,
+            "recorded": 70,
+            "residual": 10,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/02": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 40,
+            "recorded": 40,
+            "residual": 0,
+            "unit": "C62"
+          },
+          "5bcdea79fd9db2c1216064ff54074ce5b5f42a5a94872902654f38dc798be6a6/03": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 10,
+            "reconciled": 0,
+            "recorded": 10,
+            "residual": 10,
+            "unit": "C62"
+          },
+          "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 60,
+            "recorded": 60,
+            "residual": 0,
+            "unit": "C62"
+          },
+          "e1e71a72c3878761f4763bc9698aec62cc4dde9be63780097cc360b75c428353/02": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 40,
+            "recorded": 40,
+            "residual": 0,
+            "unit": "C62"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Packaging components",
+        "version": 7
+      }
+    }
+  ]
+}

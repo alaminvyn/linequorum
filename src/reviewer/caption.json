@@ -1,0 +1,2658 @@
+{
+  "provenance": "GenLayer direct mode with replayed validator callbacks and mocked model responses",
+  "sourceSha256": "bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f",
+  "initial": 1,
+  "stages": [
+    {
+      "label": "Evidence registered",
+      "explanation": "The buyer ordered 10 hours. The receiver signed for 6 and the supplier invoiced 8.",
+      "invoice": "INV-803",
+      "request": null,
+      "state": {
+        "authorizations": {},
+        "credits": {},
+        "decisions": {},
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          }
+        ],
+        "evidenceEpoch": 4,
+        "id": "CAPTION",
+        "ledger": {
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 600,
+            "residual": 600,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 480,
+            "residual": 480,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 360,
+            "residual": 360,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 6
+      }
+    },
+    {
+      "label": "Partial approval",
+      "explanation": "The semantic edge links three descriptions. The contract consumes 6 acknowledged hours and holds the remaining 2.",
+      "invoice": "INV-803",
+      "request": "RUN-001",
+      "state": {
+        "authorizations": {
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          }
+        ],
+        "evidenceEpoch": 4,
+        "id": "CAPTION",
+        "ledger": {
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 600,
+            "residual": 240,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 120,
+            "reconciled": 360,
+            "recorded": 480,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 7
+      }
+    },
+    {
+      "label": "Duplicate blocked",
+      "explanation": "The replayed request ID reverts. A fresh request finds zero receipt capacity to consume.",
+      "invoice": "INV-803",
+      "request": "RUN-002",
+      "state": {
+        "authorizations": {
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          },
+          "RUN-002": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 7,
+            "digest": "269aaf043c60faa4e826563090edf7f917810b60277347bc15e9cb40471f3f40",
+            "edges": [],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "receipt_exhausted"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-002",
+            "version": 8
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-002",
+            "version": 8
+          }
+        ],
+        "evidenceEpoch": 4,
+        "id": "CAPTION",
+        "ledger": {
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 600,
+            "residual": 240,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 120,
+            "reconciled": 360,
+            "recorded": 480,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 8
+      }
+    },
+    {
+      "label": "Mismatch held",
+      "explanation": "Voice-over recording and caption timing are different services. The second receipt retains 2 hours of capacity.",
+      "invoice": "INV-804",
+      "request": "RUN-003",
+      "state": {
+        "authorizations": {
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          },
+          "RUN-002": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 7,
+            "digest": "269aaf043c60faa4e826563090edf7f917810b60277347bc15e9cb40471f3f40",
+            "edges": [],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "receipt_exhausted"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-002",
+            "version": 8
+          },
+          "RUN-003": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 10,
+            "digest": "534af5bc5db69aeea9a31d7fbec12296b64997b80817842fa96007d8e53aa403",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "incompatible"
+              }
+            ],
+            "evidenceEpoch": 6,
+            "invoiceDigest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+            "invoiceId": "INV-804",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "incompatible"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-003",
+            "version": 11
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-804": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+                "id": "INV-804",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Studio voice-over recording",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "GRN-219": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "id": "GRN-219",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption alignment, second acceptance",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-002",
+            "version": 8
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-804/1",
+            "version": 9
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-219/1",
+            "version": 10
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-003",
+            "version": 11
+          }
+        ],
+        "evidenceEpoch": 6,
+        "id": "CAPTION",
+        "ledger": {
+          "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 600,
+            "residual": 240,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 480,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 120,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 11
+      }
+    },
+    {
+      "label": "Over-invoice held",
+      "explanation": "A 12-hour invoice exceeds the entire 10-hour purchase order and consumes zero receipt capacity.",
+      "invoice": "INV-805",
+      "request": "RUN-004",
+      "state": {
+        "authorizations": {
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          },
+          "RUN-002": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 7,
+            "digest": "269aaf043c60faa4e826563090edf7f917810b60277347bc15e9cb40471f3f40",
+            "edges": [],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "receipt_exhausted"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-002",
+            "version": 8
+          },
+          "RUN-003": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 10,
+            "digest": "534af5bc5db69aeea9a31d7fbec12296b64997b80817842fa96007d8e53aa403",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "incompatible"
+              }
+            ],
+            "evidenceEpoch": 6,
+            "invoiceDigest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+            "invoiceId": "INV-804",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "incompatible"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-003",
+            "version": 11
+          },
+          "RUN-004": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 12,
+            "digest": "0e3d5969f96edff394b2fedd7932f1b9ca1f1411ca9f66d04c4ca6b7159fccd9",
+            "edges": [],
+            "evidenceEpoch": 7,
+            "invoiceDigest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+            "invoiceId": "INV-805",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 720,
+                "line": "01",
+                "reason": "invoice_exceeds_order"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-004",
+            "version": 13
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-804": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+                "id": "INV-804",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Studio voice-over recording",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-805": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+                "id": "INV-805",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 12,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "GRN-219": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "id": "GRN-219",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption alignment, second acceptance",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-002",
+            "version": 8
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-804/1",
+            "version": 9
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-219/1",
+            "version": 10
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-003",
+            "version": 11
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-805/1",
+            "version": 12
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-004",
+            "version": 13
+          }
+        ],
+        "evidenceEpoch": 7,
+        "id": "CAPTION",
+        "ledger": {
+          "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 720,
+            "reconciled": 0,
+            "recorded": 720,
+            "residual": 720,
+            "unit": "MIN"
+          },
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 600,
+            "residual": 240,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 480,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 13
+      }
+    },
+    {
+      "label": "Later receipt applied",
+      "explanation": "The independent second acknowledgment allows the remaining 2 hours on the original invoice to reconcile.",
+      "invoice": "INV-803",
+      "request": "RUN-005",
+      "state": {
+        "authorizations": {
+          "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 120,
+                "receiptId": "GRN-219",
+                "receiptKey": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 25000
+              }
+            ],
+            "basedOnVersion": 13,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "2488953af824178426b357c2ec8cfc795f0934ff1084331787728d1b7bff6ba1",
+            "id": "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          },
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "issued",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {},
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          },
+          "RUN-002": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 7,
+            "digest": "269aaf043c60faa4e826563090edf7f917810b60277347bc15e9cb40471f3f40",
+            "edges": [],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "receipt_exhausted"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-002",
+            "version": 8
+          },
+          "RUN-003": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 10,
+            "digest": "534af5bc5db69aeea9a31d7fbec12296b64997b80817842fa96007d8e53aa403",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "incompatible"
+              }
+            ],
+            "evidenceEpoch": 6,
+            "invoiceDigest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+            "invoiceId": "INV-804",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "incompatible"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-003",
+            "version": 11
+          },
+          "RUN-004": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 12,
+            "digest": "0e3d5969f96edff394b2fedd7932f1b9ca1f1411ca9f66d04c4ca6b7159fccd9",
+            "edges": [],
+            "evidenceEpoch": 7,
+            "invoiceDigest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+            "invoiceId": "INV-805",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 720,
+                "line": "01",
+                "reason": "invoice_exceeds_order"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-004",
+            "version": 13
+          },
+          "RUN-005": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b",
+            "basedOnVersion": 13,
+            "digest": "2488953af824178426b357c2ec8cfc795f0934ff1084331787728d1b7bff6ba1",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 7,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 120,
+                "heldAtDecision": 0,
+                "line": "01",
+                "reason": "reconciled"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-005",
+            "version": 14
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-804": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+                "id": "INV-804",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Studio voice-over recording",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-805": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+                "id": "INV-805",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 12,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "GRN-219": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "id": "GRN-219",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption alignment, second acceptance",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-002",
+            "version": 8
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-804/1",
+            "version": 9
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-219/1",
+            "version": 10
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-003",
+            "version": 11
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-805/1",
+            "version": 12
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-004",
+            "version": 13
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-005",
+            "version": 14
+          }
+        ],
+        "evidenceEpoch": 7,
+        "id": "CAPTION",
+        "ledger": {
+          "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 120,
+            "recorded": 120,
+            "residual": 0,
+            "unit": "MIN"
+          },
+          "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 720,
+            "reconciled": 0,
+            "recorded": 720,
+            "residual": 720,
+            "unit": "MIN"
+          },
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 480,
+            "recorded": 600,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 480,
+            "recorded": 480,
+            "residual": 0,
+            "unit": "MIN"
+          },
+          "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 14
+      }
+    },
+    {
+      "label": "Credit applied",
+      "explanation": "The buyer countersigns a credit for 2 hours. Capacity returns to the receipt and those hours are retired on this invoice revision.",
+      "invoice": "INV-803",
+      "request": "RUN-005",
+      "state": {
+        "authorizations": {
+          "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 120,
+                "receiptId": "GRN-219",
+                "receiptKey": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 25000
+              }
+            ],
+            "basedOnVersion": 13,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "credit": "CN-11",
+            "decision": "2488953af824178426b357c2ec8cfc795f0934ff1084331787728d1b7bff6ba1",
+            "id": "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "reversed",
+            "workspace": "CAPTION"
+          },
+          "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de": {
+            "allocations": [
+              {
+                "currency": "USD",
+                "edge": "E01",
+                "invoiceCreditKey": "INV-803/01",
+                "invoiceKey": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01",
+                "invoiceLine": "01",
+                "orderKey": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10",
+                "orderLine": "10",
+                "quantity": 360,
+                "receiptId": "GRN-204",
+                "receiptKey": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01",
+                "receiptLine": "01",
+                "unit": "MIN",
+                "value": 75000
+              }
+            ],
+            "basedOnVersion": 6,
+            "contract": "0x930d789ffcfc9a4767b177426ab251efe5ebd83f",
+            "decision": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "id": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "issuedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "participant": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "status": "used",
+            "workspace": "CAPTION"
+          }
+        },
+        "credits": {
+          "CN-11": {
+            "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "authorization": "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b",
+            "digest": "a68d9a6d4398d072fc96318250daea18b6c8c33df87ebb5a8aa66092db308b2c",
+            "id": "CN-11",
+            "reason": "Reverse second acceptance allocation",
+            "resolvedBy": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "status": "accepted"
+          }
+        },
+        "decisions": {
+          "RUN-001": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "basedOnVersion": 6,
+            "digest": "b3d9e385f18bee55d1929bac2e5702458f163e01eea61d9081aae2fdb225be22",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "receiptId": "GRN-204",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 360,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "capacity_remaining"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-001",
+            "version": 7
+          },
+          "RUN-002": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 7,
+            "digest": "269aaf043c60faa4e826563090edf7f917810b60277347bc15e9cb40471f3f40",
+            "edges": [],
+            "evidenceEpoch": 4,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "receipt_exhausted"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-002",
+            "version": 8
+          },
+          "RUN-003": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 10,
+            "digest": "534af5bc5db69aeea9a31d7fbec12296b64997b80817842fa96007d8e53aa403",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "incompatible"
+              }
+            ],
+            "evidenceEpoch": 6,
+            "invoiceDigest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+            "invoiceId": "INV-804",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 120,
+                "line": "01",
+                "reason": "incompatible"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-003",
+            "version": 11
+          },
+          "RUN-004": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "basedOnVersion": 12,
+            "digest": "0e3d5969f96edff394b2fedd7932f1b9ca1f1411ca9f66d04c4ca6b7159fccd9",
+            "edges": [],
+            "evidenceEpoch": 7,
+            "invoiceDigest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+            "invoiceId": "INV-805",
+            "invoiceRevision": 1,
+            "method": "constraints",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 0,
+                "heldAtDecision": 720,
+                "line": "01",
+                "reason": "invoice_exceeds_order"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-004",
+            "version": 13
+          },
+          "RUN-005": {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "authorization": "32fd3170c8a8f1f68b352d327b17689f60ec69f562dab22ffd3dd70cb819c85b",
+            "basedOnVersion": 13,
+            "digest": "2488953af824178426b357c2ec8cfc795f0934ff1084331787728d1b7bff6ba1",
+            "edges": [
+              {
+                "edge": "E01",
+                "invoiceLine": "01",
+                "method": "semantic",
+                "orderLine": "10",
+                "receiptDigest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "receiptId": "GRN-219",
+                "receiptLine": "01",
+                "receiptRevision": 1,
+                "verdict": "match"
+              }
+            ],
+            "evidenceEpoch": 7,
+            "invoiceDigest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+            "invoiceId": "INV-803",
+            "invoiceRevision": 1,
+            "method": "semantic",
+            "orderDigest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+            "orderId": "PO-1042",
+            "orderRevision": 1,
+            "outcomes": [
+              {
+                "allocated": 120,
+                "heldAtDecision": 0,
+                "line": "01",
+                "reason": "reconciled"
+              }
+            ],
+            "policyDigest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "request": "RUN-005",
+            "version": 14
+          }
+        },
+        "disputes": {},
+        "documents": {
+          "invoice": {
+            "INV-803": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038",
+                "id": "INV-803",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 8,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-804": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed",
+                "id": "INV-804",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Studio voice-over recording",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "INV-805": [
+              {
+                "author": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+                "digest": "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494",
+                "id": "INV-805",
+                "kind": "invoice",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Timed subtitle adjustment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 12,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "order": {
+            "PO-1042": [
+              {
+                "author": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+                "digest": "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4",
+                "id": "PO-1042",
+                "kind": "order",
+                "lines": [
+                  {
+                    "currency": "USD",
+                    "description": "Subtitle synchronization services",
+                    "id": "10",
+                    "orderLine": "",
+                    "quantity": 10,
+                    "sku": "",
+                    "unit": "HUR",
+                    "unitPrice": 12500
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          },
+          "receipt": {
+            "GRN-204": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f",
+                "id": "GRN-204",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption timing and alignment",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 6,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ],
+            "GRN-219": [
+              {
+                "author": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+                "digest": "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458",
+                "id": "GRN-219",
+                "kind": "receipt",
+                "lines": [
+                  {
+                    "description": "Caption alignment, second acceptance",
+                    "id": "01",
+                    "orderLine": "",
+                    "quantity": 2,
+                    "sku": "",
+                    "unit": "HUR"
+                  }
+                ],
+                "orderId": "PO-1042",
+                "policy": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+                "revision": 1
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "create_workspace",
+            "subject": "CAPTION",
+            "version": 1
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 2
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "approve_policy",
+            "subject": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "version": 3
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "register_document",
+            "subject": "PO-1042/1",
+            "version": 4
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-204/1",
+            "version": 5
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-803/1",
+            "version": 6
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-001",
+            "version": 7
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-002",
+            "version": 8
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-804/1",
+            "version": 9
+          },
+          {
+            "actor": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+            "kind": "register_document",
+            "subject": "GRN-219/1",
+            "version": 10
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-003",
+            "version": 11
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "register_document",
+            "subject": "INV-805/1",
+            "version": 12
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-004",
+            "version": 13
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "reconcile",
+            "subject": "RUN-005",
+            "version": 14
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "redeem",
+            "subject": "c36197f91c4daa7efde6b9aea2405265a3e7f0ba2eba6f00257a1b5d42b619de",
+            "version": 15
+          },
+          {
+            "actor": "0x81b637d8fcd2c6da6359e6963113a1170de795e4",
+            "kind": "propose_credit",
+            "subject": "CN-11",
+            "version": 16
+          },
+          {
+            "actor": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+            "kind": "resolve_credit",
+            "subject": "CN-11",
+            "version": 17
+          }
+        ],
+        "evidenceEpoch": 8,
+        "id": "CAPTION",
+        "ledger": {
+          "063f7e0886ef91c7680617c3b454acc93672b2626ffd4bf238552511fe508458/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "0cb93c65a300820a52e268d1af18230828d260dac541dcd1b34329edd8b90494/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 720,
+            "residual": 720,
+            "unit": "MIN"
+          },
+          "57b3c48adaaa181e59fdda8a3ebdde2e1af2defd0c67105e75e27411f1309dd4/10": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 600,
+            "residual": 240,
+            "unit": "MIN"
+          },
+          "6fd42b1566c491adc61f19d4255098542b02a73b8d1b3d5e00766e0a8f5cd038/01": {
+            "credited": 120,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 480,
+            "residual": 0,
+            "unit": "MIN"
+          },
+          "a9ba9ae97cb30c1f5040c04bb5255fd999f9bb155768ad22e68831a6fe5e52ed/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 0,
+            "recorded": 120,
+            "residual": 120,
+            "unit": "MIN"
+          },
+          "b5785e0e2196fa55357107818d04a767b4092fdf05a3b8a82dd84dc6a7da968f/01": {
+            "credited": 0,
+            "disputed": 0,
+            "held": 0,
+            "reconciled": 360,
+            "recorded": 360,
+            "residual": 0,
+            "unit": "MIN"
+          }
+        },
+        "pendingPolicy": null,
+        "policies": [
+          {
+            "conversions": true,
+            "digest": "cb895187fde3d1ece4df74abbbd52d423edebe7431c62f9be8e895094159fca4",
+            "mode": "semantic",
+            "roles": {
+              "buyer": "0x2bd806c97f0e00af1a1fc3328fa763a9269723c8",
+              "receiver": "0xb9dd960c1753459a78115d3cb845a57d924b6877",
+              "supplier": "0x81b637d8fcd2c6da6359e6963113a1170de795e4"
+            },
+            "version": 1
+          }
+        ],
+        "title": "Caption production",
+        "version": 17
+      }
+    }
+  ]
+}

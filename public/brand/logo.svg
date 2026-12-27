@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="LineQuorum">
+  <rect x="80" y="80" width="864" height="864" rx="211" fill="#25483c"/>
+  <g fill="none" stroke="#f2eedf" stroke-linecap="round" stroke-linejoin="round" stroke-width="54">
+    <path d="M263 345h132c49 0 67 9 101 44l84 87c27 27 45 36 80 36h98"/>
+    <path d="M263 512h495"/>
+    <path d="M263 679h132c49 0 67-9 101-44l84-87c27-27 45-36 80-36"/>
+  </g>
+  <circle cx="758" cy="512" r="44" fill="#d9a579"/>
+</svg>

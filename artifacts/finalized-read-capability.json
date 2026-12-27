@@ -1,0 +1,10 @@
+{
+  "network": "studionet",
+  "reference": "GenForge public contract",
+  "address": "0xE2a1192971B89095900224295C8ae104b525e583",
+  "method": "get_resolution",
+  "transactionHashVariant": "latest-final",
+  "schemaRetrieval": "succeeded",
+  "viewExecution": "reached contract storage",
+  "outcome": "Unknown synthetic case ID produced the contract's application-level KeyError."
+}

@@ -1,0 +1,9 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/protocol-rpc/bradbury", "destination": "https://rpc.bradbury.genlayer.com/" },
+    { "source": "/protocol-rpc/clarke", "destination": "https://rpc.clarke.genlayer.com/" }
+  ]
+}
