@@ -2,7 +2,7 @@
 
 **Phase — local release candidate. Verdict — HOLD for submission.**
 
-Workspace `~/Downloads/LineQuorum`, branch `main`. The current Git revision is shown by `git log -1 --oneline`. The exact audited contract source digest is `bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f`.
+Workspace `~/Downloads/LineQuorum`, branch `main`. Audited implementation and evidence commit `1b0069b4e6ccc8d431cff41f5c4a018f7118cd44`. Run `git log -1 --oneline` for the current checkout revision. The exact audited contract source digest is `bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f`.
 
 ## Verified
 
