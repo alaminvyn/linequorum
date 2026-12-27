@@ -27,7 +27,7 @@ An 8-hour invoice against a 10-hour order reconciles 6 acknowledged hours and ho
 | Field | Status |
 | --- | --- |
 | Logo | `submission-assets/project-logo.png` |
-| Public repository and site URL | Awaiting owner-approved publishing |
+| Public repository and site URL | [Repository](https://github.com/alaminvyn/linequorum) and [production site](https://linequorum.vercel.app/) |
 | GenLayer contract and deployment transaction | Awaiting owner-approved signed verification |
 | Verification transaction IDs and explorer links | Pending finalized execution |
 

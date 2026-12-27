@@ -1,0 +1,30 @@
+{
+  "uri": "https://linequorum.vercel.app/",
+  "http": 200,
+  "partialMinutes": 360,
+  "mappingRendered": true,
+  "pageErrors": [],
+  "browserRpc": [
+    {
+      "network": "bradbury",
+      "endpoint": "/protocol-rpc/bradbury",
+      "chainId": "0x107d",
+      "addressManager": "0x0192c6c9482251790965b7136352b26234d81d79",
+      "passed": true
+    },
+    {
+      "network": "clarke",
+      "endpoint": "/protocol-rpc/clarke",
+      "chainId": "0x107d",
+      "addressManager": "0xa79da7c238905fd0f10298cd579b0733ad1b1d0e",
+      "passed": true
+    },
+    {
+      "network": "studionet",
+      "endpoint": "https://studio.genlayer.com/api",
+      "chainId": "0xf22f",
+      "addressManager": "0x0000000000000000000000000000000000000001",
+      "passed": true
+    }
+  ]
+}

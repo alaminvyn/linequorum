@@ -47,7 +47,7 @@ For the full caption trace, add seven broadcasts on the same contract. After the
 
 ## Fee estimate
 
-The verified unsigned Bradbury low-preset deposit was **0.003000000000018429 GEN** per network-default quote. Use this only as an indicative deposit baseline. Method costs, transaction gas and returned deposits depend on live policy and actual execution. Quote each exact write immediately before signing. Record quote time, account, method and consensus identity. Do not substitute a rate from Clarke or Studio.
+The unsigned Bradbury low-preset quote reverified on 2026-12-27 at 09:35:43 UTC was **0.003000000000018429 GEN** per network-default quote. Use this only as an indicative deposit baseline. Method costs, transaction gas and returned deposits depend on live policy and actual execution. Quote each exact write immediately before signing. Record quote time, account, method and consensus identity. Do not substitute a rate from Clarke or Studio.
 
 | Scenario | Broadcasts | Indicative aggregate deposits, before gas |
 | --- | ---: | ---: |

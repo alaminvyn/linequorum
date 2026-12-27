@@ -1,6 +1,6 @@
 # LineQuorum handoff
 
-**Phase — local release candidate. Verdict — HOLD for submission.**
+**Phase — public reviewer release. Verdict — HOLD for submission.**
 
 Workspace `~/Downloads/LineQuorum`, branch `main`. Audited implementation and evidence commit `1b0069b4e6ccc8d431cff41f5c4a018f7118cd44`. Run `git log -1 --oneline` for the current checkout revision. The exact audited contract source digest is `bd198bd078bf7b28ac740617f68bf7724f97af3cc56429c59fe52655b1ca039f`.
 
@@ -14,9 +14,9 @@ Workspace `~/Downloads/LineQuorum`, branch `main`. Audited implementation and ev
 ## Resume
 
 1. Review locally using `npm run dev` or build and preview with `npm run build && npm run preview`. See [reviewer steps](docs/reviewer.md).
-2. Obtain owner approval for signed Bradbury deployment and test transactions. Select three dedicated test wallets, verify public balances without moving funds, then follow [deployment verification](docs/deployment.md).
+2. Wait for EpochLatch verification to finish and for the owner to release the transaction hold. Use the [Bradbury plan](docs/bradbury-verification.md) to select three dedicated test wallets, verify balances and execute the agreed sequence.
 3. Keep the signed source, deployment and test transaction IDs, successful and rejected outcomes, finalized readback, explorer links and measured profile or limitation in `artifacts/`. The local reviewer records use direct mode and synthetic evidence.
-4. Verify the authorized GitHub account and obtain GitHub publishing and Vercel production approval before either external action. Verify anonymous public access. Add the deployment evidence and URLs to the [submission draft](submission-assets/submission.md).
+4. Update the already published reviewer app with the finalized contract address once verified. Add contract and transaction references to the [submission draft](submission-assets/submission.md).
 5. The owner controls Builder Portal review and submission.
 
-The project has no signed LineQuorum deployment, linked funded test wallets, public GitHub repository, Vercel deployment, or deployed contract address recorded.
+Public release is live at [linequorum.vercel.app](https://linequorum.vercel.app/) with the [public GitHub source](https://github.com/alaminvyn/linequorum). Signed deployment, funded wallet selection and the deployed contract address remain pending.
