@@ -1,6 +1,6 @@
 # Bradbury verification plan
 
-Execute only after the owner releases the blockchain hold and EpochLatch verification has finished. Use separate dedicated test wallets or wait until every shared wallet has cleared its pending transactions. Keep LineQuorum writes serial even when different wallets sign them.
+Execute only after the owner releases the blockchain hold and other verification using the same wallets has finished. Use separate dedicated test wallets or wait until every shared wallet has cleared its pending transactions. Keep LineQuorum writes serial even when different wallets sign them.
 
 ## Network and roles
 
@@ -21,7 +21,7 @@ Clarke shares chain 4221 and the wallet RPC. Verify Bradbury's AddressManager fr
 - **Receiving party** approves the initial policy and independently signs the 6-hour and 2-hour receipt acknowledgments.
 - **Supplier** approves the policy and signs the 8-hour invoice. The supplier is the only participant who can redeem its authorization and propose its credit.
 
-Record all three distinct public addresses and check their GEN balances using unsigned L2 reads. Confirm no shared wallet has pending EpochLatch work and identify who will confirm each signature.
+Record all three distinct public addresses and check their GEN balances using unsigned L2 reads. Confirm no shared wallet has pending activity from another project and identify who will confirm each signature.
 
 ## Minimum signed sequence
 

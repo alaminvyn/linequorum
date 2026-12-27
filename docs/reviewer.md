@@ -1,10 +1,10 @@
 # Reviewer guide
 
-Start the local app using `npm ci` and `npm run dev`. Open [LineQuorum](http://127.0.0.1:5173) and leave the wallet disconnected.
+Open [LineQuorum](https://linequorum.vercel.app/) or start the [local app](../README.md#explore-the-demo-workspace). Use **Demo workspace** and leave the wallet disconnected.
 
 ## Caption production
 
-The default stage reads a partial approval of 6 hours against an 8-hour invoice and 10-hour purchase order. **Inspect line mapping** shows the candidate, basis, outcome and three different original lines. Open a document to inspect its full record, signer and digest.
+The default scenario shows a partial approval of 6 hours against an 8-hour invoice and 10-hour purchase order. **Inspect line mapping** shows the candidate, basis, outcome and three different original lines. Open a document to inspect its full record, signer and digest.
 
 | Stage | Inspect |
 | --- | --- |
@@ -18,7 +18,7 @@ The default stage reads a partial approval of 6 hours against an 8-hour invoice 
 
 ## Packaging components
 
-Open the workspace switcher and choose **Packaging components**. The candidate table distinguishes 60 cartons matched by exact identifiers from 40 edge guards matched across different descriptions. An invoice line with a conflicting SKU stays held. Select each edge to see its three reference lines. Quantity totals represent the selected invoice and related order and receipts.
+Open **Workspaces** and choose **Packaging components**. The candidate table distinguishes 60 cartons matched by exact identifiers from 40 edge guards matched across different descriptions. An invoice line with a conflicting SKU stays held. Select each edge to see its three reference lines. Quantity totals represent the selected invoice and related order and receipts.
 
 ## Verify provenance
 

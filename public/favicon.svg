@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="67 75 884 884" role="img" aria-label="LineQuorum document verification">
+  <path d="M152 254H365L442 331V707Q442 739 410 739H152Q120 739 120 707V286Q120 254 152 254Z" fill="#E0AB45"/>
+  <path d="M365 254V331H442" fill="#F3D393"/>
+  <path d="M183 381H314M183 443H276M183 505H257" stroke="#252937" stroke-width="28" stroke-linecap="round"/>
+  <path d="M476 127H712L804 219V658Q804 690 772 690H476Q444 690 444 658V159Q444 127 476 127Z" fill="#252937"/>
+  <path d="M712 127V219H804" fill="#62697D"/>
+  <path d="M518 266H706M518 328H706" stroke="#F5F7FA" stroke-width="28" stroke-linecap="round"/>
+  <path d="M328 397H589L676 484V831Q676 863 644 863H328Q296 863 296 831V429Q296 397 328 397Z" fill="#F5F7FA" stroke="#252937" stroke-width="30" stroke-linejoin="round"/>
+  <path d="M589 397V484H676" fill="#EBEEF4" stroke="#252937" stroke-width="30" stroke-linejoin="round"/>
+  <path d="M372 531H526M372 603H493M372 675H479M372 747H493" stroke="#252937" stroke-width="27" stroke-linecap="round"/>
+  <path d="M730 551L854 589V704Q854 800 730 856Q606 800 606 704V589Z" fill="#C83E37" stroke="#F5F7FA" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M676 697L717 738L786 663" stroke="#FFFFFF" stroke-width="33" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

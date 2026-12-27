@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Activity, ArrowDownRight, ArrowLeftRight, ArrowRight, BookOpen, ChevronDown, CircleAlert,
-  ExternalLink, FileStack, GitMerge, LayoutGrid, Menu, Radio, RefreshCw, ShieldCheck,
-  Upload, Users, Wallet, X,
+  Activity, ArrowDownRight, ArrowRight, BookOpen, ChevronDown, CircleAlert,
+  ExternalLink, FileStack, GitMerge, LayoutGrid, Radio, RefreshCw, ShieldCheck,
+  Upload, Users, Wallet,
 } from 'lucide-react';
 import type { TrackedStatus } from '@genlayer/transaction-kit';
 import { Brand } from './Graphics';
 import { Import, Inspect, Modal, OperationForm, type FormType } from './Dialogs';
 import {
   AuthorizationHistory, DeveloperGuide, DocumentLibrary, Empty, EvidenceCards, Exceptions,
-  Journal, Mapping, OverviewHero, Participants, Pill, Replay, ScopeMetrics,
+  Journal, Mapping, Participants, Pill, Replay, ScopeMetrics,
 } from './WorkspaceViews';
 import {
   connect, contractAddress, directory, endpoint, explainError, explorer, isAddress, network, networkHint,
@@ -26,9 +26,9 @@ import goods from './reviewer/goods.json';
 
 const traces: Record<string, Trace> = { caption: caption as Trace, goods: goods as Trace };
 const routes = [
-  { id: 'overview', title: 'Overview', icon: LayoutGrid },
+  { id: 'overview', title: 'Workbench', icon: LayoutGrid },
   { id: 'documents', title: 'Documents', icon: FileStack },
-  { id: 'reconciliation', title: 'Reconciliation', icon: GitMerge },
+  { id: 'reconciliation', title: 'Line mapping', icon: GitMerge },
   { id: 'exceptions', title: 'Exceptions', icon: CircleAlert },
   { id: 'authorizations', title: 'Authorizations', icon: ShieldCheck },
   { id: 'participants', title: 'Participants', icon: Users },
@@ -41,7 +41,6 @@ type TxState = { title: string; text: string; error?: string; quote?: Quote; sub
 
 export default function App() {
   const [page, setPage] = useState<Page>('overview');
-  const [menu, setMenu] = useState(false);
   const [scenario, setScenario] = useState('caption');
   const [step, setStep] = useState(traces.caption.initial);
   const [mode, setMode] = useState<'review' | 'live'>('review');
@@ -116,7 +115,7 @@ export default function App() {
   }, [tx?.quote]);
 
   function navigate(next: Page) {
-    setPage(next); setMenu(false);
+    setPage(next);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function close() { if (!busy.current) { setDialog(null); setError(''); } }
@@ -215,34 +214,26 @@ export default function App() {
   const heading = page === 'reconciliation' ? 'Line reconciliation' : currentRoute.title;
   return <div className="app">
     <a className="skip-link" href="#content">Skip to workspace content</a>
-    {menu && <button className="drawer-backdrop" aria-label="Close navigation" onClick={() => setMenu(false)} />}
-    <aside className={'sidebar' + (menu ? ' sidebar-open' : '')} aria-label="Main navigation">
-      <button className="brand-button" onClick={() => navigate('overview')} aria-label="LineQuorum overview"><Brand /></button>
-      <button className="workspace-switch" onClick={() => show('workspace')}>
-        <span className="workspace-initial">{state?.title.slice(0, 1) ?? 'L'}</span>
-        <span><strong>{state?.title ?? 'Workspaces'}</strong><small>{review ? 'Reviewer workspace' : 'Live workspace'}</small></span>
-        <ChevronDown size={15} />
-      </button>
-      <div className="nav-group"><span>WORKSPACE</span>
-        <nav>{routes.slice(0, 7).map(route => <button key={route.id} className={route.id === page ? 'nav-active' : ''}
-          aria-current={route.id === page ? 'page' : undefined} onClick={() => navigate(route.id)}><route.icon size={18} />{route.title}</button>)}</nav>
-      </div>
-      <div className="sidebar-bottom">
-        <nav><button aria-current={page === 'developer' ? 'page' : undefined} className={page === 'developer' ? 'nav-active' : ''}
-          onClick={() => navigate('developer')}><BookOpen size={18} />Developer guide<ArrowDownRight size={14} /></button></nav>
-        <div className="powered"><span className="network-dot" /> Built on GenLayer</div>
-      </div>
-    </aside>
-    <div className="shell">
-      <header className="topbar">
-        <div className="breadcrumbs"><button className="icon-button menu-button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Toggle navigation">{menu ? <X size={21} /> : <Menu size={21} />}</button>
-          <span>Workspace</span><span className="slash">/</span><strong>{currentRoute.title}</strong>
-        </div>
+    <header className="masthead">
+      <div className="masthead-inner">
+        <button className="brand-button" onClick={() => navigate('overview')} aria-label="LineQuorum home"><Brand /></button>
         <div className="topbar-actions">
-          <button className="mode-button" onClick={() => show('workspace')}><span />{review ? 'Reviewer mode' : network.label}</button>
+          <button className="mode-button" onClick={() => show('workspace')}>{review ? 'Demo workspace' : network.label}<ChevronDown size={14} /></button>
           <button className="button wallet-button" aria-label={account ? 'Connected wallet' : 'Connect wallet'} onClick={() => show('wallet')}><Wallet size={17} /><span>{account ? short(account, 6) : 'Connect wallet'}</span></button>
         </div>
-      </header>
+      </div>
+      <div className="navigation-bar">
+        <nav className="main-navigation" aria-label="Main navigation">
+          {routes.map(route => <button key={route.id} className={route.id === page ? 'nav-active' : ''}
+            aria-current={route.id === page ? 'page' : undefined} onClick={(event) => {
+              const tab = event.currentTarget;
+              navigate(route.id);
+              tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }}><route.icon size={16} />{route.title}</button>)}
+        </nav>
+      </div>
+    </header>
+    <div className="shell">
       <main id="content" className="content" tabIndex={-1}>
         {networkError && !review && <div className="notice notice-error" role="alert">{networkError}</div>}
         {page !== 'overview' && <div className="page-heading"><div><div className="eyebrow">{state?.title ?? 'LineQuorum'}</div><h1>{heading}</h1></div>
@@ -252,18 +243,30 @@ export default function App() {
         {page === 'developer' && <DeveloperGuide source={review ? trace.sourceSha256 : undefined} onInspect={() => startImport('order')} />}
         {page !== 'developer' && !state && <Empty title="Open a commercial workspace"><button className="button" onClick={() => show('workspace')}>Select workspace</button></Empty>}
         {state && page === 'overview' && <>
-          <OverviewHero state={state} review={review} onOpen={() => navigate('reconciliation')} />
-          <div className="overview-heading"><div><h2>Reconciliation overview</h2><p>{invoice ? invoice.id + ' · ' + (order?.id ?? 'No order') : state.id}</p></div>
-            {review ? <Pill tone="amber">Synthetic inputs · mocked model</Pill> :
-              <button className="button button-small" onClick={refreshWorkspace} disabled={loading}><RefreshCw size={15} />Refresh finalized state</button>}
+          <section className="case-heading">
+            <div>
+              <button className="text-button case-switch" onClick={() => show('workspace')}>Workspaces <ChevronDown size={14} /></button>
+              <h1>{state.title}</h1>
+              <div className="case-meta"><span>{invoice?.id ?? state.id}</span>{order && <span>{order.id}</span>}
+                <Pill tone={review ? 'amber' : 'green'}>{review ? 'Demo data · simulated AI' : 'Finalized state'}</Pill></div>
+            </div>
+            <div className="case-actions">
+              {!review && <button className="button" onClick={refreshWorkspace} disabled={loading}><RefreshCw size={15} />Refresh state</button>}
+              <button className="button button-primary" onClick={() => navigate('reconciliation')}>Inspect line mapping <ArrowRight size={16} /></button>
+            </div>
+          </section>
+          <div className="workbench-layout">
+            <section className="workbench" aria-labelledby="workbench-heading">
+              <div className="workbench-head"><h2 id="workbench-heading">Reconciliation</h2>
+                <button className="text-button" onClick={() => navigate('documents')}>All documents <ArrowRight size={15} /></button></div>
+              <EvidenceCards state={state} visible={visible} onInspect={inspect} />
+              <Mapping key={decision?.request ?? 'overview'} state={state} decision={decision} onInspect={inspect} />
+            </section>
+            <aside className="workbench-context" aria-label="Quantities and scenario history">
+              <ScopeMetrics state={state} visible={visible} />
+              {review && <Replay stages={trace.stages} index={step} onChange={setStep} />}
+            </aside>
           </div>
-          <ScopeMetrics state={state} visible={visible} />
-          <div className="section-heading"><div><h2>Source documents</h2><p>Records from the buyer, receiving party and supplier.</p></div>
-            <button className="text-button" onClick={() => navigate('documents')}>View documents <ArrowRight size={16} /></button></div>
-          <EvidenceCards state={state} visible={visible} onInspect={inspect} />
-          {review && <Replay stages={trace.stages} index={step} onChange={setStep} />}
-          <div className="section-heading"><div><h2>Latest evaluation</h2></div><button className="text-button" onClick={() => navigate('reconciliation')}>Open reconciliation <ArrowRight size={16} /></button></div>
-          <Mapping key={decision?.request ?? 'overview'} state={state} decision={decision} onInspect={inspect} />
         </>}
         {state && page === 'reconciliation' && <>
           {review && <Replay stages={trace.stages} index={step} onChange={setStep} />}
@@ -286,14 +289,14 @@ export default function App() {
           {tx?.submission && !pending && <button className="button button-small activity-progress" onClick={() => show('transaction')}>View latest transaction outcome</button>}
           {state && <Journal events={state.events} />}
         </>}
-        <footer className="footer"><Brand small /><span>{review ? 'Reviewer trace · GenLayer direct mode' : 'Finalized GenLayer contract readback'}</span>
+        <footer className="footer"><Brand small /><span>{review ? 'Powered by GenLayer' : 'Finalized GenLayer contract readback'}</span>
           <button className="text-button" onClick={() => navigate('developer')}>Integration guide <ArrowRight size={14} /></button></footer>
       </main>
     </div>
 
     {dialog === 'workspace' && <Modal title="Switch workspace" close={close}>
       <div className="stack workspace-options">
-        <section><h3>Wallet-free reviewer scenarios</h3><p>Synthetic commercial records executed in GenLayer direct mode with mocked model responses.</p>
+        <section><h3>Demo workspaces</h3><p>The demos use synthetic records and simulated AI responses from local GenLayer contract tests.</p>
           {Object.entries(traces).map(([key, trace]) => <button className="workspace-option" key={key} onClick={() => selectScenario(key)}>
             <span><strong>{trace.stages[0].state.title}</strong><small>{key === 'caption' ? 'Services and partial acknowledgment' : 'Goods and identifier conflicts'}</small></span><ArrowRight size={18} />
           </button>)}</section>
@@ -316,7 +319,7 @@ export default function App() {
     </Modal>}
     {dialog === 'wallet' && <Modal title="Test wallet" close={close}>
       <div className="stack">
-        <p className="muted">Use a dedicated test wallet for commercial writes. Wallet-free review is available from the workspace selector.</p>
+        <p className="muted">Use a dedicated test wallet for live writes.</p>
         {account && <div className="notice notice-good"><Wallet size={17} /><code>{account}</code></div>}
         <div className="card-actions">
           <button className="button button-primary" disabled={loading} onClick={async () => {

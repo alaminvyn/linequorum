@@ -79,7 +79,7 @@ export function Import({ kind, close, canRegister, onRegister, onKind }: {
           catch { setError('The selected file could not be read.'); setParsed(undefined); }
         }} />
       </label>
-      <button className="text-button" onClick={() => load(JSON.stringify(exampleDocument(kind), null, 2), 'json')}>Load synthetic example</button>
+      <button className="text-button" onClick={() => load(JSON.stringify(exampleDocument(kind), null, 2), 'json')}>Load demo document</button>
     </div>
     <label>Document text<textarea className="mono" rows={9} value={input} onChange={event => load(event.target.value)} placeholder={format === 'json' ? '{ "id": "PO-1042", … }' : 'documentId,orderId,revision,id,description,quantity,unit,sku,orderLine…'} /></label>
     {error && <div className="notice notice-error" role="alert">{error}</div>}

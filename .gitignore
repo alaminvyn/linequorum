@@ -12,3 +12,6 @@ test-results/
 .DS_Store
 
 .gltest-artifacts/
+
+artifacts/local/
+artifacts/identity-preview/

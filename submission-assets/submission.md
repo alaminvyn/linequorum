@@ -16,7 +16,7 @@ LineQuorum is an Intelligent Contract and workspace for commercial reconciliatio
 
 ## Reviewer instructions
 
-Open the reviewer workspace and choose Caption production. Inspect the first semantic edge and compare the three source descriptions. Replay the duplicate, mismatch, over-invoice, later receipt, and credit stages. Switch to Packaging components and distinguish exact and semantic edges from the conflicting SKU. The reviewer snapshots were generated in direct mode using mocked model responses. Use the finalized transaction links and independent readback once signed verification is recorded.
+Open Demo workspace and choose Caption production. Inspect the first semantic edge and compare the three source descriptions. Use Scenario explorer to inspect duplicate, mismatch, over-invoice, later receipt, and credit stages. Switch to Packaging components and distinguish exact and semantic edges from the conflicting SKU. The demo results come from GenLayer direct-mode tests using mocked model responses. Use the finalized transaction links and independent readback once signed verification is recorded.
 
 ## Expected verification outcome
 

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowRight, BookOpen, Check, ChevronDown, CircleAlert, ClipboardList, FileCheck2,
   FileText, Fingerprint, GitMerge, History, Layers3, Link2, PackageCheck, Scale, ShieldCheck, Users } from 'lucide-react';
-import { FlowArtwork } from './Graphics';
 import {
   actions, amount, docRoles, documents, getBalance, kindTitle, kinds, money, reasons, roleOrder, roleTitle, short, units,
   type Address, type Decision, type Document, type Edge, type JournalEvent, type Kind, type Operation, type Stage,
@@ -16,18 +15,6 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 }
 
 const kindIcon = { order: ClipboardList, receipt: PackageCheck, invoice: FileText };
-
-export function OverviewHero({ state, review, onOpen }: { state: Workspace; review: boolean; onOpen: () => void }) {
-  return <section className="hero">
-    <FlowArtwork />
-    <div className="hero-inner">
-      <div className="hero-kicker"><span /> {review ? 'SYNTHETIC WORKSPACE' : 'FINALIZED WORKSPACE'}</div>
-      <h1>{state.title}</h1>
-      <p>Reconcile purchase orders, delivery evidence and invoices across independent commercial parties.</p>
-      <button className="button hero-button" onClick={onOpen}>Inspect line mapping <ArrowRight size={16} /></button>
-    </div>
-  </section>;
-}
 
 export function EvidenceCards({ state, visible, onInspect }: {
   state: Workspace; visible: Document[]; onInspect: (document: Document) => void;
@@ -81,20 +68,19 @@ function measure(state: Workspace, visible: Document[]): ScopeGroup[] {
 export function ScopeMetrics({ state, visible }: { state: Workspace; visible: Document[] }) {
   const groups = useMemo(() => measure(state, visible), [state, visible]);
   if (!groups.length) return null;
-  const tiles = [
-    { label: 'Ordered', property: 'ordered', icon: ClipboardList, note: 'Purchase order scope' },
-    { label: 'Acknowledged', property: 'acknowledged', icon: PackageCheck, note: 'Signed receipt records' },
-    { label: 'Invoiced', property: 'invoiced', icon: FileText, note: visible.find(doc => doc.kind === 'invoice')?.id ?? 'Invoice scope' },
-    { label: 'Reconciled', property: 'reconciled', icon: Check, note: 'Active authorization' },
+  const rows = [
+    { label: 'Purchase order', property: 'ordered', icon: ClipboardList },
+    { label: 'Receipt acknowledged', property: 'acknowledged', icon: PackageCheck },
+    { label: 'Invoice submitted', property: 'invoiced', icon: FileText },
   ] as const;
   return <section className="balance-section" aria-label="Quantity balances">
-    {groups.map(group => <div key={group.unit}>
-      <div className="metric-grid">{tiles.map(({ label, property, icon: Icon, note }) =>
-        <article className={'metric ' + (property === 'reconciled' ? 'metric-highlight' : '')} key={label}>
-          <div className="metric-label"><span>{label}</span><Icon size={17} /></div>
-          <strong>{amount(group[property], group.unit, group.presentation)}</strong>
-          <span className="metric-note">{note}</span>
-        </article>)}</div>
+    <h2>Quantity ledger</h2>
+    {groups.map(group => <div className="ledger-group" key={group.unit}>
+      <div className="ledger-highlight"><span>Reconciled quantity</span>
+        <strong>{amount(group.reconciled, group.unit, group.presentation)}</strong></div>
+      <dl className="ledger-rows">{rows.map(({ label, property, icon: Icon }) =>
+        <div key={label}><dt><Icon size={16} />{label}</dt><dd>{amount(group[property], group.unit, group.presentation)}</dd></div>
+      )}</dl>
       {group.invoiced > 0 && <div className="capacity">
         <div className="capacity-label"><strong>Invoice capacity</strong><span>{amount(group.reconciled, group.unit, group.presentation)} of {amount(group.invoiced, group.unit, group.presentation)} reconciled</span></div>
         <div className="progress" role="meter" aria-label="Reconciled invoice quantity" aria-valuenow={group.reconciled} aria-valuemin={0} aria-valuemax={group.invoiced}>
@@ -114,8 +100,8 @@ export function ScopeMetrics({ state, visible }: { state: Workspace; visible: Do
 }
 
 export function Replay({ stages, index, onChange }: { stages: Stage[]; index: number; onChange: (index: number) => void }) {
-  return <section className="replay" aria-label="Reviewer timeline">
-    <div className="replay-top"><div className="replay-title"><History size={16} /> Scenario replay</div><Pill>Local contract readback</Pill></div>
+  return <section className="replay" aria-label="Scenario explorer">
+    <div className="replay-top"><div className="replay-title"><History size={16} /> Scenario explorer</div><Pill>Local test result</Pill></div>
     <div className="stage-list">{stages.map((stage, i) =>
       <button key={stage.label} aria-current={index === i ? 'step' : undefined} onClick={() => onChange(i)}>{stage.label}</button>
     )}</div>
@@ -127,7 +113,7 @@ export function Mapping({ state, decision, onInspect }: {
   state: Workspace; decision?: Decision; onInspect: (document: Document) => void;
 }) {
   const [selected, setSelected] = useState<string>();
-  if (!decision) return <Empty title="No evaluation at this step">Select an evaluated reviewer step or submit reconciliation from a live workspace.</Empty>;
+  if (!decision) return <Empty title="No evaluation at this step">Choose another demo step or evaluate an invoice in a live workspace.</Empty>;
   const activeEdge = decision.edges.find(edge => edge.edge === selected) ?? decision.edges[0];
   const authorization = decision.authorization ? state.authorizations[decision.authorization] : null;
   const resolve = (edge?: Edge) => [
@@ -333,7 +319,7 @@ export function DeveloperGuide({ source, onInspect}: { source?: string; onInspec
           '// Verify the fee policy, account and deployment before requesting a signature.',
         ].join('\n')}</pre>
         <h3>Handle commercial evidence</h3><p>Use sanitized or intentionally public records. Document descriptions, values and participant addresses are public in live mode. A digest identifies a record; it does not hide its contents.</p>
-        {source && <p>Reviewer source digest <code>{source}</code></p>}
+        {source && <p>Demo contract source digest <code>{source}</code></p>}
         <button className="button" onClick={onInspect}>Open document import <ArrowRight size={16} /></button>
       </div>
     </section>

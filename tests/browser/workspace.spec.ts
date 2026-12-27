@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { readFile, copyFile } from 'node:fs/promises';
 
-test('reviewer traces partial capacity, duplicate protection, late evidence and credit', async ({ page }) => {
+test('demo traces partial capacity, duplicate protection, late evidence and credit', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Caption production', exact: true })).toBeVisible();
   await expect(page.getByRole('meter')).toHaveAttribute('aria-valuenow', '360');
@@ -27,7 +26,7 @@ test('reviewer traces partial capacity, duplicate protection, late evidence and 
 
 test('goods scenario has exact and semantic evidence, plus a veto', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Reviewer mode' }).click();
+  await page.getByRole('button', { name: 'Demo workspace' }).click();
   await page.getByRole('button', { name: /Packaging components/ }).click();
   await page.getByRole('button', { name: 'Inspect line mapping' }).click();
   await expect(page.getByRole('cell', { name: 'Exact identifier', exact: true })).toBeVisible();
@@ -41,7 +40,7 @@ test('validates JSON and quoted CSV, rejects duplicate keys and malformed upload
   await page.goto('/');
   await page.getByRole('button', { name: 'Documents', exact: true }).click();
   await page.getByRole('button', { name: 'Import document', exact: true }).click();
-  await page.getByRole('button', { name: 'Load synthetic example' }).click();
+  await page.getByRole('button', { name: 'Load demo document' }).click();
   await page.getByRole('button', { name: 'Validate document' }).click();
   await expect(page.getByText('PO-1042 · Revision 1 · 1 validated lines')).toBeVisible();
   await page.getByLabel('Document text').fill('{"id":"PO-1","id":"PO-2"}');
@@ -63,7 +62,7 @@ test('shows unavailable live deployment and handles rejected wallet connection',
     } });
   });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Reviewer mode' }).click();
+  await page.getByRole('button', { name: 'Demo workspace' }).click();
   await expect(page.getByRole('dialog')).toContainText('A LineQuorum contract address is required');
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Connect wallet' }).click();
@@ -97,29 +96,24 @@ test('mobile navigation, journal and responsive layout', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Caption production', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   await page.getByRole('button', { name: 'Activity', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Workspace journal' })).toBeVisible();
   await expect(page.getByText('Reconciliation evaluated')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test('capture desktop and mobile QA and render transparent brand assets', async ({ page }) => {
+test('shows product terminology and preserves demo disclosures', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1050 });
   await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.getByRole('meter')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reconciliation', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Workspaces', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Scenario explorer' })).toContainText('Local test result');
+  await expect(page.getByText('Demo data · simulated AI', { exact: true })).toBeVisible();
+  await expect(page.getByText('Powered by GenLayer', { exact: true })).toBeVisible();
+  await expect(page.getByRole('meter')).toHaveAttribute('aria-valuenow', '360');
   if (process.env.LINEQUORUM_CAPTURE === '1') {
-    await page.screenshot({ path: 'artifacts/qa/desktop-overview.png', fullPage: true });
-    await page.getByRole('button', { name: 'Inspect line mapping' }).click();
-    await page.screenshot({ path: 'artifacts/qa/desktop-mapping.png', fullPage: true });
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    await page.screenshot({ path: 'artifacts/qa/mobile-overview.png', fullPage: true });
-    const svg = await readFile('public/brand/logo.svg', 'utf8');
-    await page.setViewportSize({ width: 1024, height: 1024 });
-    await page.setContent('<style>html,body {margin:0;background:transparent} svg {display:block}</style>' + svg);
-    await page.screenshot({ path: 'public/brand/logo.png', omitBackground: true });
-    await copyFile('public/brand/logo.png', 'submission-assets/project-logo.png');
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: 'artifacts/identity-preview/desktop.png', fullPage: true });
   }
 });

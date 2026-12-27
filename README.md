@@ -2,7 +2,7 @@
 
 LineQuorum is a commercial reconciliation workspace backed by a GenLayer Intelligent Contract. A buyer registers the purchase order, a receiving party acknowledges delivery independently, and a supplier registers an invoice. Compatible exact identifiers take the deterministic path. For differently worded records, validators independently classify constrained order–receipt–invoice candidates. The contract allocates conserved quantities and issues a supplier-bound, one-use authorization.
 
-## Open the reviewer workspace
+## Explore the demo workspace
 
 Use Node.js 22.12 or later and install from the pinned lockfile.
 
@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-Open [the local app](http://127.0.0.1:5173). The default scenario shows 10 hours ordered, 6 acknowledged and 8 invoiced. Six hours reconcile and two remain held. Open **Inspect line mapping** to inspect each source line and use **Scenario replay** to follow the duplicate, mismatch, excess, late receipt and credit cases. Switch to **Packaging components** for the goods example.
+Open [LineQuorum](https://linequorum.vercel.app/) or [the local app](http://127.0.0.1:5173). The default scenario shows 10 hours ordered, 6 acknowledged and 8 invoiced. Six hours reconcile and two remain held. Open **Inspect line mapping** to inspect each source line and use **Scenario explorer** to follow the duplicate, mismatch, excess, late receipt and credit cases. Switch to **Packaging components** for the goods example.
 
-Reviewer stages contain synthetic records and saved readbacks from the actual contract in GenLayer direct mode with mocked model responses. The semantic test cases also replay the validator callback. Live mode requires a deployed LineQuorum address and displays finalized contract state. See the [reviewer guide](docs/reviewer.md) for expected transitions and [verification](docs/verification.md) for the current evidence.
+Demo scenarios use synthetic records and saved results from GenLayer direct-mode contract tests with mocked model responses. The semantic test cases also replay the validator callback. Live mode requires a deployed LineQuorum address and displays finalized contract state. See the [reviewer guide](docs/reviewer.md) for expected transitions and [verification](docs/verification.md) for the current evidence.
 
 ## Verify locally
 
@@ -30,7 +30,7 @@ npm run build
 .venv/bin/python scripts/scan-secrets.py
 ```
 
-Use `LINEQUORUM_CHROME` to point Playwright at a local Chrome executable. Set `LINEQUORUM_CAPTURE=1` to regenerate direct-mode trace JSON or browser screenshots when running the corresponding suite.
+Use `LINEQUORUM_CHROME` to point Playwright at a local Chrome executable. Use the [Reviewer Guide](docs/reviewer.md) to reproduce the demo evidence.
 
 ## Protocol and integration
 
@@ -42,7 +42,6 @@ Use `LINEQUORUM_CHROME` to point Playwright at a local Chrome executable. Set `L
 | [Deployment plan](docs/deployment.md) | Bradbury configuration, signed QA and fee profiling |
 | [Reviewer guide](docs/reviewer.md) | Wallet-free scenarios and independent live verification |
 | [Submission draft](submission-assets/submission.md) | Copy and fields pending public verification |
-| [Handoff](HANDOFF.md) | Current phase and exact resume commands |
 
 An authorization represents application-level commercial reconciliation. Live input is public, including descriptions, quantities and prices. Use synthetic or intentionally sanitized data.
 
